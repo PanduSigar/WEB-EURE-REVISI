@@ -1,0 +1,479 @@
+{
+ "mode": "Link capture",
+ "source": "https://velascarves.com/",
+ "viewport": "1520x848 CSS px @ dsf 1.25 (full 1520x6437 CSS px)",
+ "page_bg": "#fcfbf9",
+ "page_fg": "#212121",
+ "interactive_accents": [
+  [
+   "#018b53",
+   3
+  ],
+  [
+   "#d02e2e",
+   1
+  ],
+  [
+   "#01603a",
+   1
+  ]
+ ],
+ "fonts": [
+  "minimal-fa (normal normal)",
+  "clash_displaymedium (400 normal)",
+  "clash_displayregular (400 normal)",
+  "manropemedium (400 normal)",
+  "manroperegular (400 normal)",
+  "manropelight (400 normal)"
+ ],
+ "font_stacks": [
+  [
+   "manropelight, sans-serif",
+   1421
+  ],
+  [
+   "clash_displayregular, serif",
+   109
+  ],
+  [
+   "manropemedium, sans-serif",
+   20
+  ],
+  [
+   "clash_displaymedium, serif",
+   14
+  ],
+  [
+   "clash_displayregular",
+   13
+  ],
+  [
+   "minimal-fa",
+   12
+  ]
+ ],
+ "role_fonts": {
+  "body": "manropelight, sans-serif",
+  "display": "clash_displaymedium, serif"
+ },
+ "role_type": {
+  "h2": {
+   "fontSize": "40px",
+   "lineHeight": "48px"
+  },
+  "h3": {
+   "fontSize": "14px",
+   "lineHeight": "14px"
+  },
+  "body": {
+   "fontSize": "16px",
+   "lineHeight": "normal"
+  }
+ },
+ "bg_colors": [
+  [
+   "#fcfbf9",
+   37
+  ],
+  [
+   "rgba(0, 0, 0, 0.9)",
+   12
+  ],
+  [
+   "rgba(255, 255, 255, 0)",
+   8
+  ],
+  [
+   "#01603a",
+   6
+  ],
+  [
+   "#000000",
+   6
+  ],
+  [
+   "rgba(0, 0, 0, 0.4)",
+   3
+  ],
+  [
+   "#ffffff",
+   3
+  ],
+  [
+   "#f8d7da",
+   1
+  ],
+  [
+   "rgba(1, 139, 83, 0.05)",
+   1
+  ],
+  [
+   "#afbcc8",
+   1
+  ],
+  [
+   "#d1cdc4",
+   1
+  ]
+ ],
+ "fg_colors": [
+  [
+   "#ffffff",
+   231
+  ],
+  [
+   "#212121",
+   123
+  ],
+  [
+   "#000000",
+   16
+  ],
+  [
+   "#018b53",
+   3
+  ],
+  [
+   "#282c2e",
+   2
+  ],
+  [
+   "#d02e2e",
+   1
+  ],
+  [
+   "#721c24",
+   1
+  ]
+ ],
+ "border_colors": [
+  [
+   "#d1cdc4",
+   8
+  ],
+  [
+   "#000000",
+   5
+  ],
+  [
+   "#ffffff",
+   4
+  ],
+  [
+   "#01603a",
+   2
+  ],
+  [
+   "#018b53",
+   2
+  ],
+  [
+   "#f5c6cb",
+   1
+  ]
+ ],
+ "type_scale": [
+  [
+   [
+    "span",
+    "12px",
+    "400",
+    "normal",
+    "normal"
+   ],
+   185
+  ],
+  [
+   [
+    "span",
+    "16px",
+    "400",
+    "normal",
+    "normal"
+   ],
+   53
+  ],
+  [
+   [
+    "span",
+    "14px",
+    "400",
+    "16.8px",
+    "normal"
+   ],
+   35
+  ],
+  [
+   [
+    "span",
+    "16px",
+    "400",
+    "16px",
+    "normal"
+   ],
+   18
+  ],
+  [
+   [
+    "a",
+    "12px",
+    "400",
+    "normal",
+    "normal"
+   ],
+   18
+  ],
+  [
+   [
+    "span",
+    "16px",
+    "400",
+    "22.14px",
+    "2.5px"
+   ],
+   9
+  ],
+  [
+   [
+    "h2",
+    "40px",
+    "400",
+    "48px",
+    "normal"
+   ],
+   7
+  ],
+  [
+   [
+    "span",
+    "12px",
+    "400",
+    "16.5px",
+    "1.5px"
+   ],
+   6
+  ],
+  [
+   [
+    "p",
+    "12px",
+    "400",
+    "16.5px",
+    "1px"
+   ],
+   4
+  ],
+  [
+   [
+    "p",
+    "16px",
+    "400",
+    "normal",
+    "1px"
+   ],
+   4
+  ],
+  [
+   [
+    "p",
+    "16px",
+    "400",
+    "24px",
+    "1px"
+   ],
+   4
+  ],
+  [
+   [
+    "span",
+    "16px",
+    "400",
+    "19.2px",
+    "normal"
+   ],
+   3
+  ],
+  [
+   [
+    "span",
+    "14px",
+    "400",
+    "18.2px",
+    "normal"
+   ],
+   3
+  ],
+  [
+   [
+    "h4",
+    "26px",
+    "400",
+    "31.2px",
+    "normal"
+   ],
+   3
+  ]
+ ],
+ "radii": [
+  [
+   "2px",
+   1
+  ]
+ ],
+ "shadows": [
+  [
+   "rgba(0, 0, 0, 0.04) 0px 2px 6px 0px, rgba(0, 0, 0, 0.02) 0px 2px 2px 0px",
+   2
+  ],
+  [
+   "rgba(0, 0, 0, 0.1) 0px 5px 10px 0px",
+   1
+  ],
+  [
+   "rgba(0, 0, 0, 0.06) 0px 2px 8px 0px, rgba(0, 0, 0, 0.02) 0px 3px 12px 0px",
+   1
+  ],
+  [
+   "rgba(0, 0, 0, 0.2) 0px 0px 10px 0px",
+   1
+  ]
+ ],
+ "gaps": [
+  [
+   "15px",
+   2
+  ],
+  [
+   "12px",
+   2
+  ],
+  [
+   "10px",
+   1
+  ],
+  [
+   "8px",
+   1
+  ],
+  [
+   "32px",
+   1
+  ]
+ ],
+ "states": [],
+ "motion": [],
+ "css_tokens": [
+  [
+   "--color-bg",
+   "#fcfbf9"
+  ],
+  [
+   "--color-surface-1",
+   "rgba(0, 0, 0, 0.9)"
+  ],
+  [
+   "--color-surface-2",
+   "rgba(255, 255, 255, 0)"
+  ],
+  [
+   "--color-surface-3",
+   "#01603a"
+  ],
+  [
+   "--color-surface-4",
+   "#000000"
+  ],
+  [
+   "--color-surface-5",
+   "rgba(0, 0, 0, 0.4)"
+  ],
+  [
+   "--color-text",
+   "#212121"
+  ],
+  [
+   "--color-text-2",
+   "#ffffff"
+  ],
+  [
+   "--color-text-3",
+   "#000000"
+  ],
+  [
+   "--color-text-4",
+   "#018b53"
+  ],
+  [
+   "--color-border",
+   "#d1cdc4"
+  ],
+  [
+   "--color-border-2",
+   "#000000"
+  ],
+  [
+   "--color-border-3",
+   "#01603a"
+  ],
+  [
+   "--color-accent",
+   "#018b53"
+  ],
+  [
+   "--font-body",
+   "manropelight, sans-serif"
+  ],
+  [
+   "--font-display",
+   "clash_displaymedium, serif"
+  ],
+  [
+   "--text-h2",
+   "40px"
+  ],
+  [
+   "--text-h3",
+   "14px"
+  ],
+  [
+   "--text-body",
+   "16px"
+  ],
+  [
+   "--radius-base",
+   "2px"
+  ],
+  [
+   "--space-gap-1",
+   "8px"
+  ],
+  [
+   "--space-gap-2",
+   "10px"
+  ],
+  [
+   "--space-gap-3",
+   "12px"
+  ],
+  [
+   "--space-gap-4",
+   "15px"
+  ],
+  [
+   "--space-gap-5",
+   "32px"
+  ],
+  [
+   "--shadow-1",
+   "rgba(0, 0, 0, 0.04) 0px 2px 6px 0px, rgba(0, 0, 0, 0.02) 0px 2px 2px 0px"
+  ],
+  [
+   "--shadow-2",
+   "rgba(0, 0, 0, 0.1) 0px 5px 10px 0px"
+  ],
+  [
+   "--shadow-3",
+   "rgba(0, 0, 0, 0.06) 0px 2px 8px 0px, rgba(0, 0, 0, 0.02) 0px 3px 12px 0px"
+  ]
+ ]
+}

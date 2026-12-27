@@ -1,0 +1,434 @@
+:root {
+    --eure-canvas: #F4F6FB;
+    --eure-surface: #FFFFFF;
+    --eure-ink: #1E293B;
+    --eure-brand-navy: #2F3E7A;
+    --eure-channel-web: #2563EB;
+    --eure-channel-wa: #16A34A;
+    --eure-channel-shopee: #EA580C;
+    --eure-status-critical: #DC2626;
+
+    --eure-bg-canvas: var(--eure-canvas);
+    --eure-ink-primary: var(--eure-ink);
+    --eure-nav-primary: var(--eure-brand-navy);
+    --eure-status-info: var(--eure-channel-web);
+    --eure-status-success: var(--eure-channel-wa);
+    --eure-accent-coral: var(--eure-channel-shopee);
+}
+
+.eure-admin-theme,
+.eure-owner-theme {
+    --panel-ground: var(--eure-canvas);
+    --panel-surface: var(--eure-surface);
+    --panel-soft: var(--eure-canvas);
+    --panel-ink: var(--eure-ink);
+    --panel-secondary: var(--eure-ink);
+    --panel-muted: color-mix(in srgb, var(--eure-ink) 68%, var(--eure-canvas));
+    --panel-border: rgba(30, 41, 59, 0.12);
+    --panel-border-soft: rgba(30, 41, 59, 0.10);
+    --panel-input-border: rgba(30, 41, 59, 0.28);
+    --panel-accent: var(--eure-brand-navy);
+    --panel-accent-soft: color-mix(in srgb, var(--eure-brand-navy) 10%, var(--eure-surface));
+    --panel-hover: var(--eure-brand-navy);
+}
+
+.eure-admin-theme,
+.eure-owner-theme,
+.eure-admin-theme .eure-panel-main,
+.eure-owner-theme .eure-panel-main {
+    background-color: var(--eure-canvas);
+    color: var(--eure-ink);
+}
+
+.eure-admin-theme :where(a, button, input, select, textarea):focus-visible,
+.eure-owner-theme :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--eure-channel-web) !important;
+    outline-offset: 2px !important;
+}
+
+.eure-admin-theme .eure-panel-topbar,
+.eure-owner-theme .eure-panel-topbar {
+    background: var(--eure-surface);
+    border-color: rgba(30, 41, 59, 0.12);
+}
+
+.eure-admin-theme .eure-panel-sidebar,
+.eure-owner-theme .eure-panel-sidebar {
+    background: var(--eure-brand-navy);
+    border-right: 1px solid rgba(30, 41, 59, 0.12);
+}
+
+.eure-admin-theme .eure-panel-sidebar__rule-ink,
+.eure-owner-theme .eure-panel-sidebar__rule-ink,
+.eure-admin-theme .eure-panel-sidebar__rule-accent,
+.eure-owner-theme .eure-panel-sidebar__rule-accent {
+    background: var(--eure-brand-navy);
+}
+
+.eure-admin-theme .eure-panel-brand__img,
+.eure-owner-theme .eure-panel-brand__img {
+    filter: brightness(0) invert(1);
+}
+
+.eure-admin-theme .eure-panel-brand,
+.eure-owner-theme .eure-panel-brand,
+.eure-admin-theme .eure-panel-nav-group-label,
+.eure-owner-theme .eure-panel-nav-group-label,
+.eure-admin-theme .eure-panel-link,
+.eure-owner-theme .eure-panel-link,
+.eure-admin-theme .eure-panel-sublink,
+.eure-owner-theme .eure-panel-sublink,
+.eure-admin-theme .eure-panel-store-link,
+.eure-owner-theme .eure-panel-store-link,
+.eure-admin-theme .eure-panel-logout,
+.eure-owner-theme .eure-panel-logout {
+    color: var(--eure-surface);
+}
+
+.eure-admin-theme .eure-panel-brand,
+.eure-owner-theme .eure-panel-brand,
+.eure-admin-theme .eure-panel-submenu,
+.eure-owner-theme .eure-panel-submenu {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.eure-admin-theme .eure-panel-brand__tag,
+.eure-owner-theme .eure-panel-brand__tag {
+    color: var(--eure-surface);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.eure-admin-theme .eure-panel-link:hover,
+.eure-owner-theme .eure-panel-link:hover,
+.eure-admin-theme .eure-panel-sublink:hover,
+.eure-owner-theme .eure-panel-sublink:hover,
+.eure-admin-theme .eure-panel-store-link:hover,
+.eure-owner-theme .eure-panel-store-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--eure-surface);
+}
+
+.eure-admin-theme .eure-panel-link.is-active,
+.eure-owner-theme .eure-panel-link.is-active,
+.eure-admin-theme .eure-panel-sublink.is-active,
+.eure-owner-theme .eure-panel-sublink.is-active {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--eure-surface);
+    border-left-color: var(--eure-surface);
+}
+
+.eure-admin-theme .eure-panel-logout,
+.eure-owner-theme .eure-panel-logout {
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.eure-admin-theme .eure-panel-logout:hover,
+.eure-owner-theme .eure-panel-logout:hover {
+    color: var(--eure-surface);
+    border-color: rgba(220, 38, 38, 0.28);
+    background: color-mix(in srgb, var(--eure-status-critical) 18%, var(--eure-brand-navy));
+}
+
+.eure-admin-theme .eure-panel-main :is(.card, .panel, .bg-white),
+.eure-owner-theme .eure-panel-main :is(.card, .panel, .bg-white) {
+    background-color: var(--eure-surface);
+}
+
+.eure-admin-theme .eure-panel-main table,
+.eure-owner-theme .eure-panel-main table {
+    color: var(--eure-ink);
+}
+
+.eure-admin-theme .eure-panel-main thead,
+.eure-owner-theme .eure-panel-main thead,
+.eure-admin-theme .eure-panel-main th,
+.eure-owner-theme .eure-panel-main th {
+    background-color: var(--eure-brand-navy);
+    color: var(--eure-surface);
+}
+
+.eure-admin-theme .eure-panel-main tr:nth-child(even),
+.eure-owner-theme .eure-panel-main tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--eure-canvas) 72%, var(--eure-surface));
+}
+
+.eure-admin-theme .eure-panel-main :is(button[type="submit"], .btn-primary, .cat-btn-primary, .primary-button),
+.eure-owner-theme .eure-panel-main :is(button[type="submit"], .btn-primary, .cat-btn-primary, .primary-button) {
+    background-color: var(--eure-brand-navy) !important;
+    color: var(--eure-surface) !important;
+    border-color: var(--eure-brand-navy) !important;
+}
+
+.eure-admin-theme .eure-panel-main :is(input, select, textarea),
+.eure-owner-theme .eure-panel-main :is(input, select, textarea) {
+    border-color: rgba(30, 41, 59, 0.28);
+    background-color: var(--eure-surface);
+    color: var(--eure-ink);
+}
+
+.eure-admin-theme .eure-panel-main :is(input, select, textarea):focus,
+.eure-owner-theme .eure-panel-main :is(input, select, textarea):focus {
+    border-color: var(--eure-channel-web);
+    outline: 2px solid color-mix(in srgb, var(--eure-channel-web) 24%, transparent);
+}
+
+.eure-admin-theme :is(.badge-channel--web, .badge-channel.web, [data-channel="Web"]),
+.eure-owner-theme :is(.badge-channel--web, .badge-channel.web, [data-channel="Web"]) {
+    background: color-mix(in srgb, var(--eure-channel-web) 10%, var(--eure-surface));
+    color: var(--eure-channel-web);
+    border-color: color-mix(in srgb, var(--eure-channel-web) 28%, var(--eure-surface));
+}
+
+.eure-admin-theme :is(.badge-channel--shopee, .badge-channel.shopee, [data-channel="Shopee"]),
+.eure-owner-theme :is(.badge-channel--shopee, .badge-channel.shopee, [data-channel="Shopee"]) {
+    background: color-mix(in srgb, var(--eure-channel-shopee) 10%, var(--eure-surface));
+    color: var(--eure-ink);
+    border-color: color-mix(in srgb, var(--eure-channel-shopee) 28%, var(--eure-surface));
+}
+
+.eure-admin-theme :is(.badge-channel--whatsapp, .badge-channel.whatsapp, [data-channel="WhatsApp"]),
+.eure-owner-theme :is(.badge-channel--whatsapp, .badge-channel.whatsapp, [data-channel="WhatsApp"]) {
+    background: color-mix(in srgb, var(--eure-channel-wa) 10%, var(--eure-surface));
+    color: var(--eure-ink);
+    border-color: color-mix(in srgb, var(--eure-channel-wa) 28%, var(--eure-surface));
+}
+
+.eure-admin-theme .badge-status,
+.eure-owner-theme .badge-status {
+    border: 1px solid rgba(30, 41, 59, 0.12);
+}
+
+.eure-admin-theme.bg-gray-50,
+.eure-owner-theme.bg-gray-50 {
+    background-color: var(--eure-canvas);
+}
+
+.eure-admin-theme .bg-white,
+.eure-owner-theme .bg-white {
+    background-color: var(--eure-surface);
+}
+
+.eure-admin-theme .btn-primary,
+.eure-owner-theme .btn-primary,
+.eure-admin-theme .input-field,
+.eure-owner-theme .input-field {
+    border-color: rgba(30, 41, 59, 0.28);
+}
+
+.eure-admin-theme .btn-primary,
+.eure-owner-theme .btn-primary {
+    background: var(--eure-brand-navy);
+    color: var(--eure-surface);
+    border: 1px solid var(--eure-brand-navy);
+}
+
+/* Native date/month controls: remove the browser's inner field box. */
+.eure-admin-theme input[type="date"],
+.eure-admin-theme input[type="month"],
+.eure-owner-theme input[type="date"],
+.eure-owner-theme input[type="month"] {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.eure-admin-theme input[type="date"]::-webkit-datetime-edit,
+.eure-admin-theme input[type="month"]::-webkit-datetime-edit,
+.eure-owner-theme input[type="date"]::-webkit-datetime-edit,
+.eure-owner-theme input[type="month"]::-webkit-datetime-edit,
+.eure-admin-theme input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+.eure-admin-theme input[type="month"]::-webkit-datetime-edit-fields-wrapper,
+.eure-owner-theme input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+.eure-owner-theme input[type="month"]::-webkit-datetime-edit-fields-wrapper,
+.eure-admin-theme input[type="date"]::-webkit-inner-spin-button,
+.eure-admin-theme input[type="month"]::-webkit-inner-spin-button,
+.eure-owner-theme input[type="date"]::-webkit-inner-spin-button,
+.eure-owner-theme input[type="month"]::-webkit-inner-spin-button {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+}
+
+.eure-admin-theme input[type="date"]::-webkit-calendar-picker-indicator,
+.eure-admin-theme input[type="month"]::-webkit-calendar-picker-indicator,
+.eure-owner-theme input[type="date"]::-webkit-calendar-picker-indicator,
+.eure-owner-theme input[type="month"]::-webkit-calendar-picker-indicator {
+    opacity: 0.72;
+    cursor: pointer;
+}
+
+/* Shared search control parity (Owner and Admin). */
+.eure-admin-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap),
+.eure-owner-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap) {
+    background: var(--eure-surface);
+    border: 1px solid rgba(30, 41, 59, 0.18);
+    border-radius: 10px;
+}
+
+.eure-admin-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap) svg,
+.eure-owner-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap) svg {
+    width: 15px;
+    height: 15px;
+    stroke-width: 2;
+    color: var(--eure-ink);
+}
+
+.eure-admin-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap) input,
+.eure-owner-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap) input {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: var(--eure-ink);
+    font-weight: 500;
+}
+
+.eure-admin-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap):focus-within,
+.eure-owner-theme :is(.eure-search-box, .stock-search-wrap, .search-box-wrap, .eure-search-wrap, .orders-search-wrap, .cat-search-wrap, .plat-search-wrap, .cust-search-wrap):focus-within {
+    border-color: var(--eure-channel-web);
+    outline: 2px solid color-mix(in srgb, var(--eure-channel-web) 18%, transparent);
+}
+
+/* Channel badges and allocation chips: strong text, restrained tinted surfaces. */
+.eure-admin-theme :is(.badge-channel, .stock-plat-pill),
+.eure-owner-theme :is(.badge-channel, .stock-plat-pill) {
+    color: var(--eure-ink);
+    font-weight: 700;
+}
+
+.eure-admin-theme :is(.badge-channel.web, .badge-channel--website, .stock-plat-pill--web),
+.eure-owner-theme :is(.badge-channel.web, .badge-channel--website, .stock-plat-pill--web) {
+    background: color-mix(in srgb, var(--eure-channel-web) 10%, var(--eure-surface));
+    color: var(--eure-ink);
+    border: 1px solid color-mix(in srgb, var(--eure-channel-web) 28%, var(--eure-surface));
+}
+
+.eure-admin-theme :is(.badge-channel.shopee, .badge-channel--shopee, .stock-plat-pill--shopee),
+.eure-owner-theme :is(.badge-channel.shopee, .badge-channel--shopee, .stock-plat-pill--shopee) {
+    background: color-mix(in srgb, var(--eure-channel-shopee) 10%, var(--eure-surface));
+    color: var(--eure-ink);
+    border: 1px solid color-mix(in srgb, var(--eure-channel-shopee) 28%, var(--eure-surface));
+}
+
+.eure-admin-theme :is(.badge-channel.whatsapp, .badge-channel--whatsapp, .stock-plat-pill--whatsapp),
+.eure-owner-theme :is(.badge-channel.whatsapp, .badge-channel--whatsapp, .stock-plat-pill--whatsapp) {
+    background: color-mix(in srgb, var(--eure-channel-wa) 10%, var(--eure-surface));
+    color: var(--eure-ink);
+    border: 1px solid color-mix(in srgb, var(--eure-channel-wa) 28%, var(--eure-surface));
+}
+
+/* Keep Shopee SVG currentColor and category pills fully visible. */
+.eure-admin-theme .badge-channel svg,
+.eure-owner-theme .badge-channel svg,
+.eure-admin-theme .stock-icon-box svg,
+.eure-owner-theme .stock-icon-box svg,
+.eure-admin-theme .platform-resume-icon svg,
+.eure-owner-theme .platform-resume-icon svg {
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.eure-owner-theme .eure-badge-pill {
+    flex: 0 0 auto;
+    min-width: 78px;
+    min-height: 28px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--eure-ink);
+    background: var(--eure-canvas);
+    border: 1px solid rgba(30, 41, 59, 0.12);
+}
+
+/* Action and edit controls remain crisp rather than washed out. */
+.eure-admin-theme :is(.cat-action-btn--edit, .plat-action-btn--edit, .cust-action-btn--view, .cust-action-btn--toggle, .eure-btn-save),
+.eure-owner-theme :is(.cat-action-btn--edit, .plat-action-btn--edit, .cust-action-btn--view, .cust-action-btn--toggle, .eure-btn-save) {
+    color: var(--eure-ink);
+    border-color: rgba(30, 41, 59, 0.28);
+    background: var(--eure-surface);
+    font-weight: 700;
+}
+
+.eure-admin-theme :is(.cat-action-btn--delete, .plat-action-btn--delete),
+.eure-owner-theme :is(.cat-action-btn--delete, .plat-action-btn--delete) {
+    color: var(--eure-status-critical);
+    border-color: color-mix(in srgb, var(--eure-status-critical) 28%, var(--eure-surface));
+    background: color-mix(in srgb, var(--eure-status-critical) 8%, var(--eure-surface));
+}
+
+.eure-admin-theme .stock-icon-box.web-bg,
+.eure-owner-theme .stock-icon-box.web-bg {
+    background: color-mix(in srgb, var(--eure-channel-web) 10%, var(--eure-surface));
+}
+
+.eure-admin-theme .stock-icon-box.shopee-bg,
+.eure-owner-theme .stock-icon-box.shopee-bg {
+    background: color-mix(in srgb, var(--eure-channel-shopee) 10%, var(--eure-surface));
+}
+
+.eure-admin-theme .stock-icon-box.wa-bg,
+.eure-owner-theme .stock-icon-box.wa-bg {
+    background: color-mix(in srgb, var(--eure-channel-wa) 10%, var(--eure-surface));
+}
+
+.eure-admin-theme .eure-tab-btn.active[data-saluran="shopee"],
+.eure-owner-theme .eure-tab-btn.active[data-saluran="shopee"] {
+    background: color-mix(in srgb, var(--eure-channel-shopee) 12%, var(--eure-surface));
+    color: var(--eure-ink);
+    border-color: var(--eure-channel-shopee);
+}
+
+.eure-admin-theme .eure-tab-btn.active[data-saluran="whatsapp"],
+.eure-owner-theme .eure-tab-btn.active[data-saluran="whatsapp"] {
+    background: color-mix(in srgb, var(--eure-channel-wa) 12%, var(--eure-surface));
+    color: var(--eure-ink);
+    border-color: var(--eure-channel-wa);
+}
+
+.eure-admin-theme :is(.eure-search-box, .orders-search-wrap, .eure-search-wrap, .plat-search-wrap, .cat-search-wrap, .cust-search-wrap) {
+    height: 40px;
+    box-sizing: border-box;
+    background: var(--eure-surface);
+    border: 1px solid rgba(30, 41, 59, 0.18);
+    border-radius: 10px;
+}
+
+.eure-admin-theme :is(.eure-search-box, .orders-search-wrap, .eure-search-wrap, .plat-search-wrap, .cat-search-wrap, .cust-search-wrap) input {
+    height: 38px;
+    box-sizing: border-box;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 13px;
+    color: var(--eure-ink);
+}
+
+.eure-admin-theme :is(.eure-search-box, .orders-search-wrap, .eure-search-wrap, .plat-search-wrap, .cat-search-wrap, .cust-search-wrap) svg,
+.eure-admin-theme :is(.eure-search-box, .orders-search-wrap, .eure-search-wrap, .plat-search-wrap, .cat-search-wrap, .cust-search-wrap) .eure-search-icon {
+    width: 15px;
+    height: 15px;
+    stroke-width: 2;
+    color: var(--eure-ink);
+}
+
+.eure-admin-theme :is(.eure-search-box, .orders-search-wrap, .eure-search-wrap, .plat-search-wrap, .cat-search-wrap, .cust-search-wrap):focus-within {
+    border-color: var(--eure-channel-web);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--eure-channel-web) 10%, transparent);
+}
+
+.eure-admin-theme #searchProductInput {
+    height: 40px;
+    background: var(--eure-surface);
+    border: 1px solid rgba(30, 41, 59, 0.18);
+    border-radius: 10px;
+}
+
+.eure-admin-theme #searchProductInput:focus {
+    border-color: var(--eure-channel-web);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--eure-channel-web) 10%, transparent);
+}

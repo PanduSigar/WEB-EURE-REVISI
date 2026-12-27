@@ -1,0 +1,628 @@
+/* ==========================================================================
+   EURE Minimalist Monochrome Luxury — Admin & Owner Executive Panel Theme
+   Loaded after page content so every Admin & Owner screen harmonizes cleanly
+   with EURE's warm alabaster, obsidian ink, and warm champagne-bronze system.
+   ========================================================================== */
+
+:root {
+    --panel-ground: var(--eure-surface);
+    --panel-surface: var(--eure-surface);
+    --panel-soft: var(--eure-surface);
+    --panel-ink: var(--eure-ink-primary);
+    --panel-secondary: var(--eure-ink-primary);
+    --panel-muted: var(--eure-ink-primary);
+    --panel-border: rgba(30, 41, 59, 0.12);
+    --panel-border-soft: rgba(30, 41, 59, 0.12);
+    --panel-input-border: var(--eure-ink-primary);
+    --panel-accent: var(--eure-accent-coral);
+    --panel-accent-soft: color-mix(in srgb, var(--eure-accent-coral) 12%, var(--eure-surface));
+    --panel-hover: var(--eure-accent-coral);
+    --panel-font-display: 'Montserrat', 'Plus Jakarta Sans', system-ui, sans-serif;
+    --panel-font-body: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body.eure-panel-body {
+    margin: 0;
+    background-color: var(--panel-ground);
+    color: var(--panel-ink);
+    font-family: var(--panel-font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Base interaction affordances (R-39 & R-32) */
+.eure-panel-body a[href],
+.eure-panel-body button:not(:disabled),
+.eure-panel-body select,
+.eure-panel-body label[for],
+.eure-panel-body input[type="checkbox"],
+.eure-panel-body input[type="radio"] {
+    cursor: pointer;
+}
+
+.eure-panel-body button:disabled {
+    cursor: not-allowed;
+}
+
+.eure-panel-body :where(a[href], button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--panel-ink) !important;
+    outline-offset: 2px !important;
+}
+
+/* Panel Shell & Sidebar */
+.eure-panel-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.eure-panel-topbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background: var(--panel-surface);
+    border-bottom: 1px solid var(--panel-border);
+}
+
+.eure-panel-topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+}
+
+.eure-panel-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 0.875rem;
+    border-radius: 6px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel-soft);
+    color: var(--panel-ink);
+    font-family: var(--panel-font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.eure-panel-menu-btn:hover {
+    border-color: var(--panel-ink);
+    background: var(--panel-surface);
+}
+
+.eure-panel-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 48;
+    background: rgba(30, 41, 59, 0.42);
+}
+
+.eure-panel-backdrop.is-open {
+    display: block;
+}
+
+.eure-panel-sidebar {
+    width: 256px;
+    background: var(--panel-surface);
+    border-right: 1px solid var(--panel-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 50;
+}
+
+.eure-panel-sidebar__rule {
+    height: 3px;
+    display: grid;
+    grid-template-columns: 1fr 4.5rem 1fr;
+    flex-shrink: 0;
+}
+
+.eure-panel-sidebar__rule-ink { background: var(--panel-ink); }
+.eure-panel-sidebar__rule-accent { background: var(--panel-accent); }
+
+.eure-panel-sidebar__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 14px;
+    overflow-y: auto;
+}
+
+.eure-panel-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 10px 18px;
+    border-bottom: 1px solid var(--panel-border-soft);
+    margin-bottom: 18px;
+    text-decoration: none;
+}
+
+.eure-panel-brand__img {
+    height: 24px;
+    width: auto;
+    display: block;
+}
+
+.eure-panel-brand__tag {
+    font-family: var(--panel-font-display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--panel-accent);
+    background: var(--panel-accent-soft);
+    border: 1px solid rgba(30, 41, 59, 0.12);
+    padding: 3px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.eure-panel-nav-group-label {
+    padding: 8px 12px 6px;
+    font-family: var(--panel-font-display);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--panel-muted);
+}
+
+.eure-panel-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.eure-panel-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--panel-secondary);
+    font-family: var(--panel-font-body);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.eure-panel-link:hover {
+    background: var(--panel-ground);
+    color: var(--panel-ink);
+}
+
+.eure-panel-link.is-active {
+    background: var(--panel-ink);
+    color: var(--eure-surface);
+    font-weight: 600;
+}
+
+.eure-panel-link.is-active:hover {
+    background: var(--panel-hover);
+    color: var(--eure-surface);
+}
+
+.eure-panel-link__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.eure-panel-icon {
+    width: 18px;
+    height: 18px;
+    color: currentColor;
+    flex-shrink: 0;
+}
+
+.eure-panel-submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 4px 0 6px 16px;
+    padding-left: 12px;
+    border-left: 1.5px solid var(--panel-border);
+}
+
+.eure-panel-submenu[hidden] {
+    display: none;
+}
+
+.eure-panel-sublink {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: var(--panel-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.eure-panel-sublink:hover {
+    background: var(--panel-ground);
+    color: var(--panel-ink);
+}
+
+.eure-panel-sublink.is-active {
+    background: var(--panel-accent-soft);
+    color: var(--panel-ink);
+    font-weight: 600;
+    border-left: 2px solid var(--panel-accent);
+}
+
+.eure-panel-footer {
+    border-top: 1px solid var(--panel-border-soft);
+    padding-top: 12px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.eure-panel-store-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: var(--panel-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.eure-panel-store-link:hover {
+    background: var(--panel-ground);
+    color: var(--panel-ink);
+}
+
+.eure-panel-logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 0;
+    background: transparent;
+    color: #991b1b;
+    font-family: var(--panel-font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: background-color 150ms ease;
+}
+
+.eure-panel-logout:hover {
+    background: #fef2f2;
+}
+
+.eure-panel-main {
+    flex: 1;
+    margin-left: 256px;
+    padding: 28px 34px 48px;
+    min-width: 0;
+}
+
+@media (max-width: 960px) {
+    .eure-panel-shell {
+        flex-direction: column;
+    }
+
+    .eure-panel-topbar {
+        display: block;
+    }
+
+    .eure-panel-sidebar {
+        transform: translateX(-100%);
+        transition: transform 200ms ease;
+    }
+
+    .eure-panel-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .eure-panel-main {
+        margin-left: 0;
+        padding: 20px 16px 40px;
+    }
+}
+
+/* ==========================================================================
+   Unified Monochrome Luxury Surface, Typography & Control Overrides
+   Covers all Admin & Owner page classes cleanly without touching JS hooks.
+   ========================================================================== */
+.eure-panel-main .eure-dash,
+.eure-panel-main .eure-wrap,
+.eure-panel-main .cat-wrap,
+.eure-panel-main .plat-wrap,
+.eure-panel-main .cust-wrap,
+.eure-panel-main .orders-wrap,
+.eure-panel-main .stock-wrap,
+.eure-panel-main .eure-dashboard-wrap,
+.eure-panel-main .eure-prod-page,
+.eure-panel-main .eure-pform-page,
+.eure-panel-main .eure-stock-page,
+.eure-panel-main .eure-orders-page,
+.eure-panel-main .eure-pos-page,
+.eure-panel-main .eure-cust-page,
+.eure-panel-main .eure-own-dash,
+.eure-panel-main .eure-rep-page,
+.eure-panel-main .eure-det-page,
+.eure-panel-main .eure-mon-page,
+.eure-panel-main .eure-sec-page {
+    color: var(--panel-ink);
+    font-family: var(--panel-font-body);
+}
+
+/* Headings */
+.eure-panel-main h1,
+.eure-panel-main .eure-page-title {
+    font-family: var(--panel-font-display);
+    color: var(--panel-ink);
+    letter-spacing: -0.01em;
+}
+
+.eure-owner-theme .eure-panel-main :is(h1, .eure-page-title) {
+    font-size: clamp(20px, 2.2vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.eure-owner-theme .eure-panel-main :is(.eure-page-subtitle, .admin-welcome > div:first-child > p:last-child, .detail-header > div > p) {
+    font-family: var(--panel-font-body);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.eure-panel-main .eure-hero p,
+.eure-panel-main .eure-page-subtitle,
+.eure-panel-main .cat-header p,
+.eure-panel-main .plat-header p,
+.eure-panel-main .cust-header p,
+.eure-panel-main .orders-header p {
+    color: var(--panel-secondary);
+}
+
+/* Cards & Modals */
+.eure-panel-main .eure-card,
+.eure-panel-main .eure-stat-card,
+.eure-panel-main .eure-kpi-card,
+.eure-panel-main .eure-stock-card,
+.eure-panel-main .cat-add-card,
+.eure-panel-main .cat-card,
+.eure-panel-main .plat-add-card,
+.eure-panel-main .plat-card,
+.eure-panel-main .cust-kpi-card,
+.eure-panel-main .cust-card,
+.eure-panel-main .orders-status-card,
+.eure-panel-main .orders-card,
+.eure-panel-main .stock-card,
+.eure-panel-main .eure-modal-box,
+.eure-panel-main .cat-modal,
+.eure-panel-main .plat-modal,
+.eure-panel-main .cust-modal {
+    background: var(--panel-surface);
+    border-color: var(--panel-border);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px -24px rgba(20, 20, 19, 0.16);
+}
+
+.eure-panel-main .eure-hero {
+    border-top: 3px solid var(--panel-ink);
+}
+
+/* Replace SaaS Blue Primary Actions & Active Tabs with EURE Obsidian */
+.eure-panel-main .cat-btn-primary,
+.eure-panel-main .plat-btn-primary,
+.eure-panel-main .eure-btn-submit,
+.eure-panel-main .eure-btn-save,
+.eure-panel-main .resi-save-btn,
+.eure-panel-main .cust-btn-close-modal,
+.eure-panel-main .eure-tab.active,
+.eure-panel-main .eure-pill.is-active,
+.eure-panel-main .cust-pill-btn.is-active,
+.eure-panel-main .orders-pill-btn.is-active,
+.eure-panel-main .stock-filter-btn.is-active,
+.eure-panel-main .eure-filter-tab.active,
+.eure-panel-main .eure-filter-tab.active-web {
+    background: var(--panel-ink) !important;
+    border-color: var(--panel-ink) !important;
+    color: var(--eure-surface) !important;
+    border-radius: 6px;
+}
+
+.eure-panel-main .cat-btn-primary:hover,
+.eure-panel-main .plat-btn-primary:hover,
+.eure-panel-main .eure-btn-submit:hover,
+.eure-panel-main .eure-btn-save:hover,
+.eure-panel-main .resi-save-btn:hover,
+.eure-panel-main .cust-btn-close-modal:hover {
+    background: var(--panel-hover) !important;
+    border-color: var(--panel-hover) !important;
+}
+
+/* Secondary / Outline Buttons & Date Pills */
+.eure-panel-main .eure-btn-today,
+.eure-panel-main .eure-date-pill,
+.eure-panel-main .eure-date-selector,
+.eure-panel-main .orders-btn-outline,
+.eure-panel-main .eure-btn-edit,
+.eure-panel-main .cust-btn-detail,
+.eure-panel-main .eure-btn-template {
+    background: var(--panel-soft) !important;
+    border: 1px solid var(--panel-border) !important;
+    color: var(--panel-ink) !important;
+    border-radius: 6px;
+}
+
+.eure-panel-main .eure-btn-today:hover,
+.eure-panel-main .eure-date-pill:hover,
+.eure-panel-main .eure-date-selector:hover,
+.eure-panel-main .orders-btn-outline:hover,
+.eure-panel-main .eure-btn-edit:hover,
+.eure-panel-main .cust-btn-detail:hover,
+.eure-panel-main .eure-btn-template:hover {
+    background: var(--panel-accent-soft) !important;
+    border-color: var(--panel-ink) !important;
+    color: var(--panel-ink) !important;
+    box-shadow: none !important;
+}
+
+/* Inputs & Search Fields */
+.eure-panel-main .cat-input,
+.eure-panel-main .plat-input,
+.eure-panel-main .eure-input,
+.eure-panel-main .eure-search-input,
+.eure-panel-main .resi-input,
+.eure-panel-main .cat-search-wrap input,
+.eure-panel-main .plat-search-wrap input,
+.eure-panel-main .cust-search-wrap input,
+.eure-panel-main .orders-search-wrap input,
+.eure-panel-main .stock-search-wrap input {
+    background: var(--panel-soft);
+    border-color: var(--panel-input-border);
+    color: var(--panel-ink);
+    border-radius: 6px;
+}
+
+.eure-panel-main .cat-input:focus,
+.eure-panel-main .plat-input:focus,
+.eure-panel-main .eure-input:focus,
+.eure-panel-main .eure-search-input:focus,
+.eure-panel-main .resi-input:focus,
+.eure-panel-main .cat-search-wrap input:focus,
+.eure-panel-main .plat-search-wrap input:focus,
+.eure-panel-main .cust-search-wrap input:focus,
+.eure-panel-main .orders-search-wrap input:focus,
+.eure-panel-main .stock-search-wrap input:focus {
+    background: var(--panel-surface);
+    border-color: var(--panel-ink);
+    box-shadow: 0 0 0 3px rgba(20, 20, 19, 0.08);
+}
+
+/* Tables */
+.eure-panel-main .eure-table th,
+.eure-panel-main .cust-table th,
+.eure-panel-main .orders-table th,
+.eure-panel-main .stock-table th {
+    background: var(--panel-soft);
+    color: var(--panel-secondary);
+    border-bottom-color: var(--panel-border);
+    font-family: var(--panel-font-display);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.eure-owner-theme .eure-panel-main :is(.custom-pro-table th, .owner-report-table th) {
+    font-family: var(--panel-font-display);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.eure-owner-theme .owner-export-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 8px 13px;
+    border: 1px solid var(--panel-border);
+    border-radius: 8px;
+    background: var(--eure-surface);
+    color: var(--eure-ink);
+    font-family: var(--panel-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.eure-owner-theme .owner-export-link:hover {
+    border-color: var(--eure-brand-navy);
+    background: var(--eure-canvas);
+    color: var(--eure-ink);
+}
+
+.eure-panel-main .eure-table td,
+.eure-panel-main .cust-table td,
+.eure-panel-main .orders-table td,
+.eure-panel-main .stock-table td {
+    border-bottom-color: var(--panel-border-soft);
+    color: var(--panel-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+.eure-panel-main .eure-table tbody tr:hover td,
+.eure-panel-main .cust-table tbody tr:hover td,
+.eure-panel-main .orders-table tbody tr:hover td,
+.eure-panel-main .stock-table tbody tr:hover td {
+    background: var(--panel-soft);
+}
+
+/* Monochrome Luxury Accents Replacing Blue Icon Boxes & Web Badges */
+.eure-panel-main .cat-add-icon,
+.eure-panel-main .cat-icon-box,
+.eure-panel-main .plat-add-icon,
+.eure-panel-main .plat-icon-box--web,
+.eure-panel-main .stock-icon-box.web-bg,
+.eure-panel-main .cust-avatar {
+    background: var(--panel-accent-soft) !important;
+    color: var(--panel-ink) !important;
+    border-color: rgba(30, 41, 59, 0.12) !important;
+}
+
+.eure-panel-main .eure-stock-card.border-web {
+    border-top-color: var(--panel-ink) !important;
+}
+
+.eure-panel-main .badge-channel.web,
+.eure-panel-main .badge-channel--website,
+.eure-panel-main .stock-plat-pill--web,
+.eure-panel-main .badge-st-process,
+.eure-panel-main .badge-status.diproses,
+.eure-panel-main .badge-status--diproses,
+.eure-panel-main .status-select--diproses {
+    background: var(--panel-accent-soft) !important;
+    color: var(--panel-ink) !important;
+    border: 1px solid #cbb99e !important;
+}
+
+.eure-panel-main .eure-sec-num {
+    background: var(--panel-ink) !important;
+    color: var(--eure-surface) !important;
+}
+
+.eure-panel-main .eure-switch input:checked + .eure-slider,
+.eure-panel-main .cust-switch.is-on {
+    background: var(--panel-ink) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .eure-panel-body *,
+    .eure-panel-body *::before,
+    .eure-panel-body *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
