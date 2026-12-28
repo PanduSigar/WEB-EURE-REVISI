@@ -1,7 +1,7 @@
 @extends('layouts.customer')
 
 @section('content')
-<!-- HERO SECTION -->
+<!-- HERO SECTION (Exact 1:1 Match with index (10).html) -->
 <section class="hero" id="top" aria-labelledby="heroTitle">
     <div class="hero-pane hero-pane-left" aria-hidden="true">
         <div class="fabric-grain"></div>
@@ -11,10 +11,10 @@
         <img
             id="heroImg"
             class="hero-right-photo"
-            src="{{ asset('images/hero-eure.png') }}"
-            alt="EURE Hijab & Accessories Editorial"
-            width="1366"
-            height="768"
+            src="{{ asset('images/hero-blushing-crocodile.jpg') }}"
+            alt="Blushing Crocodile Editorial"
+            width="494"
+            height="742"
             fetchpriority="high"
         >
         <div class="fabric-grain" aria-hidden="true"></div>
@@ -27,7 +27,7 @@
         <a href="/katalog?koleksi=new-arrival" class="hero-btn">Shop Collection</a>
     </div>
 
-    <div class="hero-dots" aria-label="Kontrol slide hero">
+    <div class="hero-dots" aria-label="Hero slides">
         <button type="button" class="hero-dot active" data-hero-slide="0" aria-label="Slide 1"></button>
         <button type="button" class="hero-dot" data-hero-slide="1" aria-label="Slide 2"></button>
     </div>
@@ -40,7 +40,7 @@
         <a href="/katalog?koleksi=new-arrival" class="section-sublink">View All</a>
     </div>
 
-    <div class="product-grid">
+    <div class="product-grid" id="newArrivalsGrid">
         @forelse($newArrivals as $product)
             @include('customer.partials.product-card', ['product' => $product])
         @empty
@@ -49,16 +49,16 @@
     </div>
 </section>
 
-<!-- SHOP BY CATEGORIES -->
+<!-- SHOP BY CATEGORIES (7 Categories Horizontal Scroll Carousel) -->
 @php
     $shopCategories = [
-        ['name' => 'Hijab Paris', 'photo' => 'images/products/eure-brown.jpg'],
-        ['name' => 'Pashmina Viscose', 'photo' => 'images/products/eure-camel.jpg'],
-        ['name' => 'Pashmina Kaos', 'photo' => 'images/products/eure-dusty-rose.jpg'],
-        ['name' => 'Pashmina Instan', 'photo' => 'images/products/eure-black.jpg'],
-        ['name' => 'Pashmina Bandana', 'photo' => 'images/products/eure-burgundy.jpg'],
-        ['name' => 'Segiempat Paris', 'photo' => 'images/products/eure-camel.jpg'],
-        ['name' => 'Accessories', 'photo' => 'images/products/eure-charcoal.jpg'],
+        ['name' => 'Hijab Paris', 'swatch' => 'linear-gradient(155deg, #4f3a33 0%, #2f221e 100%)', 'photo' => null],
+        ['name' => 'Pashmina Viscose', 'swatch' => 'linear-gradient(155deg, #a66c5c 0%, #6f4236 100%)', 'photo' => 'images/hero-blushing-crocodile.jpg'],
+        ['name' => 'Pashmina Kaos', 'swatch' => 'linear-gradient(155deg, #c6bbb0 0%, #8e8277 100%)', 'photo' => null],
+        ['name' => 'Pashmina Instan', 'swatch' => 'linear-gradient(155deg, #bc8f94 0%, #7d565b 100%)', 'photo' => null],
+        ['name' => 'Pashmina Bandana', 'swatch' => 'linear-gradient(155deg, #525457 0%, #2e3032 100%)', 'photo' => null],
+        ['name' => 'Segiempat Paris', 'swatch' => 'linear-gradient(155deg, #d7cec3 0%, #a5998c 100%)', 'photo' => null],
+        ['name' => 'Accessories', 'swatch' => 'linear-gradient(155deg, #6d1830 0%, #410315 100%)', 'photo' => null],
     ];
 @endphp
 
@@ -77,23 +77,29 @@
 
             <div id="categoryGrid" class="category-grid" aria-label="Daftar kategori produk">
                 @foreach($shopCategories as $cat)
-                    @php
-                        $catPhoto = file_exists(public_path($cat['photo'])) ? $cat['photo'] : 'images/products/eure-brown.jpg';
-                    @endphp
                     <a
                         href="/katalog?kategori_nama={{ urlencode($cat['name']) }}"
                         class="category-card"
                         aria-label="Lihat kategori {{ $cat['name'] }}"
                     >
-                        <img
-                            src="{{ asset($catPhoto) }}"
-                            alt="{{ $cat['name'] }}"
-                            width="768"
-                            height="1152"
-                            class="category-card-bg"
-                            loading="lazy"
-                            decoding="async"
-                        >
+                        @if($cat['photo'])
+                            <div class="category-card-bg">
+                                <img
+                                    src="{{ asset($cat['photo']) }}"
+                                    alt="{{ $cat['name'] }}"
+                                    width="494"
+                                    height="742"
+                                    style="width:100%;height:100%;object-fit:cover;object-position:center top;"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+                            </div>
+                        @else
+                            <div class="category-card-bg" style="background: {{ $cat['swatch'] }};">
+                                <div class="fabric-grain"></div>
+                                <div class="swatch-fold"></div>
+                            </div>
+                        @endif
                         <span class="category-card-scrim" aria-hidden="true"></span>
                         <span class="category-card-content">
                             <span class="category-card-name">{{ $cat['name'] }}</span>
@@ -118,27 +124,11 @@
         <a href="/katalog?koleksi=best-seller" class="section-sublink">View All</a>
     </div>
 
-    <div class="product-grid">
+    <div class="product-grid" id="bestSellersGrid">
         @forelse($bestSellers as $product)
             @include('customer.partials.product-card', ['product' => $product])
         @empty
             <p style="grid-column: 1 / -1; color: var(--muted); font-size: 13px;">Belum ada produk best seller saat ini.</p>
-        @endforelse
-    </div>
-</section>
-
-<!-- ALL PRODUCTS -->
-<section class="section" id="all-products" style="padding-top: 12px;" aria-labelledby="allProductsHeading">
-    <div class="section-head">
-        <h2 id="allProductsHeading" class="section-title">all products</h2>
-        <a href="/katalog" class="section-sublink">View All</a>
-    </div>
-
-    <div class="product-grid">
-        @forelse($allProducts as $product)
-            @include('customer.partials.product-card', ['product' => $product])
-        @empty
-            <p style="grid-column: 1 / -1; color: var(--muted); font-size: 13px;">Belum ada produk tersedia saat ini.</p>
         @endforelse
     </div>
 </section>
@@ -151,10 +141,9 @@
 
 <script>
     (() => {
-        // Hero slide switcher
         const slides = [
             { kicker: 'Edit {{ date('Y') }}', title: 'quietly bold' },
-            { kicker: 'Signature Drop', title: 'everyday grace' }
+            { kicker: 'Signature Drop', title: 'blushing crocodile' }
         ];
         const heroKicker = document.getElementById('heroKicker');
         const heroTitle = document.getElementById('heroTitle');
@@ -179,7 +168,6 @@
             window.setInterval(() => setHeroSlide(activeSlide + 1), 6500);
         }
 
-        // Category horizontal carousel + drag-to-scroll
         const track = document.getElementById('categoryGrid');
         const prevBtn = document.getElementById('catPrevBtn');
         const nextBtn = document.getElementById('catNextBtn');

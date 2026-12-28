@@ -36,13 +36,22 @@ class CheckoutController extends Controller
 
         $items = Keranjang::with('produk')->where('id_pelanggan', Auth::id())->get();
         if ($items->isEmpty()) {
+            if ($request->expectsJson()) {
+                return response()->json(['ok' => false, 'message' => 'Keranjang masih kosong.'], 422);
+            }
             return redirect('/keranjang')->with('error', 'Keranjang masih kosong.');
         }
 
-        $isDemoQris = $request->metode_pembayaran === 'QRIS Instant'
-            && config('qris.demo');
+        $isDemoPayment = (bool) config('qris.demo');
+        $isDemoQris = $request->metode_pembayaran === 'QRIS Instant' && $isDemoPayment;
 
-        if (! $midtransService->isConfigured() && ! $isDemoQris) {
+        if (! $midtransService->isConfigured() && ! $isDemoPayment) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Pembayaran Midtrans belum dikonfigurasi. Administrator perlu mengisi kunci sandbox yang valid.',
+                ], 422);
+            }
             return back()->withInput()->withErrors([
                 'payment' => 'Pembayaran Midtrans belum dikonfigurasi. Administrator perlu mengisi kunci sandbox yang valid.',
             ]);
@@ -50,12 +59,18 @@ class CheckoutController extends Controller
 
         $websitePlatform = Platform::where('nama_platform', 'Website')->first();
         if (! $websitePlatform) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Kanal Website belum dikonfigurasi. Silakan hubungi administrator.',
+                ], 422);
+            }
             return back()->withInput()->withErrors([
                 'checkout' => 'Kanal Website belum dikonfigurasi. Silakan hubungi administrator.',
             ]);
         }
 
-        return DB::transaction(function () use ($request, $items, $midtransService, $websitePlatform, $isDemoQris) {
+        return DB::transaction(function () use ($request, $items, $midtransService, $websitePlatform, $isDemoQris, $isDemoPayment) {
             $stocks = [];
             foreach ($items as $item) {
                 $stock = StokPlatform::where('id_produk', $item->id_produk)
@@ -64,18 +79,29 @@ class CheckoutController extends Controller
                     ->first();
 
                 if (! $stock || $stock->jumlah_stok < $item->quantity) {
-                    return back()->withInput()->withErrors([
-                        'stock' => 'Stok '.$item->produk->nama_produk.' tidak mencukupi. Kurangi jumlah atau hubungi Customer Care.',
-                    ]);
+                    $msg = 'Stok '.$item->produk->nama_produk.' tidak mencukupi. Kurangi jumlah atau hubungi Customer Care.';
+                    if ($request->expectsJson()) {
+                        return response()->json(['ok' => false, 'message' => $msg], 422);
+                    }
+                    return back()->withInput()->withErrors(['stock' => $msg]);
                 }
 
                 $stocks[$item->id_produk] = $stock;
             }
 
             $customer = Auth::user();
-            $ongkir = $request->kurir === 'J&T Express' ? 35000 : 10000;
             $subtotal = $items->sum(fn ($item) => $item->produk->harga * $item->quantity);
+            $ongkir = $subtotal >= 300000
+                ? 0
+                : ($request->kurir === 'J&T Express' ? 35000 : 10000);
             $total = $subtotal + $ongkir;
+
+            // Update customer's default phone/address if empty
+            if (empty($customer->no_hp) || empty($customer->alamat)) {
+                $customer->no_hp = $customer->no_hp ?: $request->no_hp_penerima;
+                $customer->alamat = $customer->alamat ?: $request->alamat_pengiriman;
+                $customer->save();
+            }
 
             $kode = Pesanan::generateKode();
             $pesanan = Pesanan::create([
@@ -109,7 +135,7 @@ class CheckoutController extends Controller
                 'status_pembayaran' => 'pending',
             ]);
 
-            if (! $isDemoQris) {
+            if (! $isDemoQris && $midtransService->isConfigured()) {
                 $snapToken = $midtransService->createSnapToken(
                     $pesanan,
                     $customer,
@@ -120,6 +146,25 @@ class CheckoutController extends Controller
             }
 
             Keranjang::where('id_pelanggan', Auth::id())->delete();
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => true,
+                    'order' => [
+                        'kode_pesanan' => $pesanan->kode_pesanan,
+                        'nama_penerima' => $pesanan->nama_penerima,
+                        'subtotal' => (int) $subtotal,
+                        'ongkos_kirim' => (int) $ongkir,
+                        'total_harga' => (int) $total,
+                        'kurir' => $pesanan->kurir,
+                        'metode_pembayaran' => $request->metode_pembayaran,
+                        'is_demo' => $isDemoPayment,
+                        'qris_image' => asset(config('qris.image')),
+                        'payment_url' => url('/pembayaran/'.rawurlencode($pesanan->kode_pesanan)),
+                        'orders_url' => url('/pesanan-saya'),
+                    ],
+                ]);
+            }
 
             return redirect('/pembayaran/'.rawurlencode($pesanan->kode_pesanan));
         });

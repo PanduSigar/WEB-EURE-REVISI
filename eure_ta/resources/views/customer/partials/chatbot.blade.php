@@ -1,58 +1,47 @@
-<!-- EURE CARE CHATBOT WIDGET -->
-<button
-    id="chatFab"
-    type="button"
-    class="chat-fab"
-    aria-label="Buka EURE Care"
-    aria-expanded="false"
-    aria-controls="chatPanel"
->
-    <svg class="chat-icon-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+<!-- CHATBOT FAQ WIDGET (Exact 1:1 from index (10).html) -->
+<button id="chatFab" type="button" class="chat-fab" onclick="toggleChat()" aria-label="Buka Bantuan" aria-expanded="false" title="Bantuan">
+    <svg class="chat-icon-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 4.75h12A2.75 2.75 0 0 1 20.75 7.5v6.25A2.75 2.75 0 0 1 18 16.5H9.1L5.2 19.45a.55.55 0 0 1-.88-.44V16.4A2.75 2.75 0 0 1 3.25 13.75V7.5A2.75 2.75 0 0 1 6 4.75Z"/>
+        <path d="M8.1 9.2h7.8"/>
+        <path d="M8.1 12.35h4.8"/>
     </svg>
-    <svg class="chat-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M18 6 6 18M6 6l12 12"/>
+    <svg class="chat-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 7l10 10M17 7 7 17"/>
     </svg>
 </button>
 
-<section id="chatPanel" class="chat-panel" role="dialog" aria-labelledby="chatHeadTitle" aria-hidden="true">
+<section id="chatPanel" class="chat-panel" aria-label="EURE Care">
     <div class="chat-head">
         <div>
-            <div id="chatHeadTitle" class="chat-head-title">EURE Care</div>
-            <div class="chat-head-sub">Asisten FAQ Pelanggan</div>
+            <div class="chat-head-title">EURE Care</div>
+            <div class="chat-head-sub">Informasi pesanan &amp; layanan</div>
         </div>
-        <button id="chatCloseBtn" type="button" aria-label="Tutup asisten EURE" style="font-size:22px;color:#ffffff;line-height:1;">&times;</button>
+        <button type="button" onclick="toggleChat()" style="color:#fff;font-size:20px;line-height:1;" aria-label="Tutup">&times;</button>
     </div>
 
     <div id="chatMessages" class="chat-messages" aria-live="polite">
-        <div class="msg msg-bot">Halo, selamat datang di EURE. Pilih topik di bawah atau ketik pertanyaan singkat Anda mengenai pesanan, retur, refund, atau metode pembayaran.</div>
+        <div class="msg msg-bot">
+            Halo, ada yang bisa kami bantu? Silakan pilih topik di bawah atau ketik pertanyaan Anda.
+        </div>
     </div>
 
-    <div class="chat-topics" aria-label="Topik bantuan cepat">
-        <button type="button" class="topic-chip" data-faq="cancel">Pembatalan Pesanan</button>
-        <button type="button" class="topic-chip" data-faq="return">Syarat Retur</button>
-        <button type="button" class="topic-chip" data-faq="refund">Proses Refund</button>
-        <button type="button" class="topic-chip" data-faq="cs">Kontak CS</button>
-        <button type="button" class="topic-chip" data-faq="payment">Metode Pembayaran</button>
+    <div class="chat-topics">
+        <button type="button" class="topic-chip" onclick="askFaq('cancel')">Pembatalan Pesanan</button>
+        <button type="button" class="topic-chip" onclick="askFaq('return')">Syarat Retur</button>
+        <button type="button" class="topic-chip" onclick="askFaq('refund')">Proses Refund</button>
+        <button type="button" class="topic-chip" onclick="askFaq('cs')">Kontak CS</button>
+        <button type="button" class="topic-chip" onclick="askFaq('payment')">Metode Pembayaran</button>
     </div>
 
-    <form id="chatForm" class="chat-form">
-        <label for="chatInput" class="sr-only">Tulis pertanyaan</label>
-        <input id="chatInput" type="text" placeholder="Ketik pertanyaan Anda..." autocomplete="off">
+    <form class="chat-form" onsubmit="sendChat(event)">
+        <label for="chatInput" class="sr-only">Ketik pertanyaan</label>
+        <input id="chatInput" type="text" placeholder="Ketik pertanyaan..." autocomplete="off">
         <button type="submit">Kirim</button>
     </form>
 </section>
 
 <script>
     (() => {
-        const fab = document.getElementById('chatFab');
-        const panel = document.getElementById('chatPanel');
-        const closeBtn = document.getElementById('chatCloseBtn');
-        const messages = document.getElementById('chatMessages');
-        const form = document.getElementById('chatForm');
-        const input = document.getElementById('chatInput');
-        if (!fab || !panel || !messages) return;
-
         const FAQ_DATA = {
             cancel: {
                 label: 'Pembatalan Pesanan',
@@ -72,70 +61,61 @@
             },
             payment: {
                 label: 'Metode Pembayaran',
-                text: 'EURE menerima pembayaran melalui:\n- QRIS (mendukung seluruh mobile banking & e-wallet berlogo QRIS)\n- BCA (Transfer Bank / Virtual Account melalui myBCA, BCA mobile, KlikBCA, atau ATM BCA).'
+                text: 'EURE menerima pembayaran melalui:\n• QRIS (mendukung seluruh mobile banking & e-wallet berlogo QRIS)\n• BCA (Transfer Bank / Virtual Account melalui myBCA, BCA mobile, KlikBCA, atau ATM BCA).'
             }
         };
 
-        const appendMsg = (text, isUser) => {
+        const appendMsg = (text, who) => {
+            const box = document.getElementById('chatMessages');
+            if (!box) return;
             const div = document.createElement('div');
-            div.className = 'msg ' + (isUser ? 'msg-user' : 'msg-bot');
+            div.className = `msg ${who === 'user' ? 'msg-user' : 'msg-bot'}`;
             div.textContent = text;
-            messages.appendChild(div);
-            messages.scrollTop = messages.scrollHeight;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
         };
 
-        const setOpen = (open) => {
-            panel.classList.toggle('open', open);
-            fab.classList.toggle('is-open', open);
-            fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-            panel.setAttribute('aria-hidden', open ? 'false' : 'true');
-            if (open) {
-                window.setTimeout(() => input?.focus(), 60);
-            }
+        window.toggleChat = () => {
+            const panel = document.getElementById('chatPanel');
+            const fab = document.getElementById('chatFab');
+            if (!panel || !fab) return;
+            const isOpen = panel.classList.toggle('open');
+            fab.classList.toggle('is-open', isOpen);
+            fab.setAttribute('aria-expanded', String(isOpen));
+            fab.setAttribute('aria-label', isOpen ? 'Tutup Bantuan' : 'Buka Bantuan');
         };
 
-        fab.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
-        closeBtn?.addEventListener('click', () => setOpen(false));
+        window.askFaq = (key) => {
+            const item = FAQ_DATA[key];
+            if (!item) return;
+            appendMsg(item.label, 'user');
+            setTimeout(() => appendMsg(item.text, 'bot'), 180);
+        };
+
+        window.sendChat = (e) => {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const q = (input?.value || '').trim();
+            if (!q) return;
+            input.value = '';
+            appendMsg(q, 'user');
+
+            const low = q.toLowerCase();
+            let reply = 'Maaf, saya belum menangkap maksud pertanyaan tersebut. Anda bisa memilih salah satu topik di bawah: Pembatalan Pesanan, Syarat Retur, Proses Refund, Kontak CS, atau Metode Pembayaran.';
+            if (/batal|cancel/.test(low)) reply = FAQ_DATA.cancel.text;
+            else if (/retur|kembali barang|tukar|cacat|unboxing/.test(low)) reply = FAQ_DATA.return.text;
+            else if (/refund|dana|uang kembali/.test(low)) reply = FAQ_DATA.refund.text;
+            else if (/kontak|cs|customer|admin|wa|whatsapp|email|hubungi/.test(low)) reply = FAQ_DATA.cs.text;
+            else if (/bayar|payment|qris|bca|transfer|rekening|va/.test(low)) reply = FAQ_DATA.payment.text;
+
+            setTimeout(() => appendMsg(reply, 'bot'), 220);
+        };
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && panel.classList.contains('open')) {
-                setOpen(false);
-                fab.focus();
+            if (e.key === 'Escape') {
+                const panel = document.getElementById('chatPanel');
+                if (panel?.classList.contains('open')) toggleChat();
             }
-        });
-
-        panel.querySelectorAll('[data-faq]').forEach((chip) => {
-            chip.addEventListener('click', () => {
-                const entry = FAQ_DATA[chip.getAttribute('data-faq')];
-                if (!entry) return;
-                appendMsg(entry.label, true);
-                appendMsg(entry.text, false);
-            });
-        });
-
-        form?.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const text = (input?.value || '').trim();
-            if (!text) return;
-            appendMsg(text, true);
-            input.value = '';
-
-            const q = text.toLowerCase();
-            let reply = 'Untuk pertanyaan ini, silakan pilih salah satu topik di atas atau hubungi Customer Service kami di WhatsApp +62 812-3456-7890.';
-            if (q.includes('batal') || q.includes('cancel')) {
-                reply = FAQ_DATA.cancel.text;
-            } else if (q.includes('retur') || q.includes('kembali') || q.includes('tukar') || q.includes('cacat')) {
-                reply = FAQ_DATA.return.text;
-            } else if (q.includes('refund') || q.includes('dana')) {
-                reply = FAQ_DATA.refund.text;
-            } else if (q.includes('cs') || q.includes('wa') || q.includes('whatsapp') || q.includes('kontak') || q.includes('hubungi')) {
-                reply = FAQ_DATA.cs.text;
-            } else if (q.includes('bayar') || q.includes('qris') || q.includes('bca') || q.includes('transfer')) {
-                reply = FAQ_DATA.payment.text;
-            } else if (q.includes('ongkir') || q.includes('kirim') || q.includes('kurir')) {
-                reply = 'Gratis ongkir seluruh Indonesia untuk min. belanja Rp 300.000. Pilihan kurir (J&T Express & Kurir Lokal Lombok) tampil saat checkout.';
-            }
-            appendMsg(reply, false);
         });
     })();
 </script>

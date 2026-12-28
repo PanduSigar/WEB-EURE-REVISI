@@ -10,7 +10,7 @@
 
 <section aria-labelledby="colTitle">
     <div class="collection-header">
-        <h1 class="section-title" id="colTitle">{{ $categoryTitle }}</h1>
+        <h1 class="section-title" id="colTitle">{{ strtolower($categoryTitle) }}</h1>
 
         <form action="/katalog" method="GET" class="collection-toolbar" id="catalogFilterForm">
             @if(request()->filled('koleksi'))
@@ -27,19 +27,17 @@
             @endif
 
             <div class="toolbar-left">
-                <select name="ketersediaan" class="toolbar-select" aria-label="Filter ketersediaan" onchange="this.form.submit()">
+                <select name="ketersediaan" id="availabilityFilter" class="toolbar-select" aria-label="Availability" onchange="this.form.submit()">
                     <option value="all" @selected($currentAvailability === 'all')>Availability: All</option>
                     <option value="in-stock" @selected($currentAvailability === 'in-stock')>In Stock</option>
                 </select>
-                <span style="color: var(--muted);">{{ $products->count() }} Items</span>
             </div>
 
             <div class="toolbar-right">
-                <select name="sort" class="toolbar-select" aria-label="Urutkan produk" onchange="this.form.submit()">
+                <select name="sort" id="sortSelect" class="toolbar-select" aria-label="Sort" onchange="this.form.submit()">
                     <option value="terbaru" @selected($currentSort === 'terbaru')>Sort: Featured</option>
                     <option value="harga-terendah" @selected($currentSort === 'harga-terendah')>Price: Low to High</option>
                     <option value="harga-tertinggi" @selected($currentSort === 'harga-tertinggi')>Price: High to Low</option>
-                    <option value="nama-az" @selected($currentSort === 'nama-az')>Name: A to Z</option>
                 </select>
             </div>
         </form>
@@ -47,7 +45,7 @@
 
     <div class="section" style="padding-top: 28px; padding-bottom: 72px;">
         @if($products->isNotEmpty())
-            <div class="product-grid">
+            <div class="product-grid" id="collectionGrid">
                 @foreach($products as $product)
                     @include('customer.partials.product-card', ['product' => $product])
                 @endforeach
@@ -55,8 +53,8 @@
         @else
             <div class="state-empty">
                 <h2>Belum ada produk ditemukan</h2>
-                <p>Belum ada koleksi yang cocok dengan filter atau kata kunci pencarian saat ini.</p>
-                <a href="/katalog" class="btn-blush" style="max-width: 240px;">Lihat Semua Produk</a>
+                <p>Tidak ada produk yang sesuai filter saat ini.</p>
+                <a href="/katalog" class="btn-blush" style="max-width: 220px;">Lihat Semua Produk</a>
             </div>
         @endif
     </div>

@@ -47,6 +47,7 @@ Route::post('/keluar', [CustomerAuthController::class, 'logout'])->name('custome
 Route::middleware(['auth:web', 'is.customer'])->group(function () {
     Route::get('/wishlist', [WishlistController::class, 'index']);
     Route::post('/wishlist/{id}', [WishlistController::class, 'toggle']);
+    Route::delete('/wishlist', [WishlistController::class, 'clear']);
 
     Route::get('/keranjang', [CartController::class, 'index']);
     Route::post('/keranjang/{id}', [CartController::class, 'add']);
@@ -68,6 +69,7 @@ Route::middleware(['auth:web', 'is.customer'])->group(function () {
     Route::get('/pesanan-saya', [OrderController::class, 'index']);
     Route::get('/pesanan-saya/{kode}', [OrderController::class, 'show']);
     Route::post('/pesanan-saya/{kode}/terima', [OrderController::class, 'receive']);
+    Route::post('/pesanan-saya/{kode}/batal', [OrderController::class, 'cancel']);
 });
 
 // Panel Admin

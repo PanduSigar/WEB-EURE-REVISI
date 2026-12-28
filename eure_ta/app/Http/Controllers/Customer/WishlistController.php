@@ -11,7 +11,7 @@ class WishlistController extends Controller
 {
     public function index()
     {
-        $items = Wishlist::with('produk.kategori')->where('id_pelanggan', Auth::id())->get();
+        $items = Wishlist::with(['produk.kategori', 'produk.stokPlatform'])->where('id_pelanggan', Auth::id())->get();
 
         return view('customer.wishlist', compact('items'));
     }
@@ -52,5 +52,20 @@ class WishlistController extends Controller
         }
 
         return back()->with('success', $message);
+    }
+
+    public function clear(Request $request)
+    {
+        Wishlist::where('id_pelanggan', Auth::id())->delete();
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'count' => 0,
+                'message' => 'Wishlist dikosongkan.',
+            ]);
+        }
+
+        return back()->with('success', 'Wishlist dikosongkan.');
     }
 }

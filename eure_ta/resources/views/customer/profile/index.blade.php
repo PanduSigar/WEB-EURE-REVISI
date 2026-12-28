@@ -85,11 +85,8 @@
                     </div>
 
                     <div class="form-card-footer">
-                        <span class="form-helper-text">Tersimpan langsung pada akun EURE Anda.</span>
-                        <div style="display: flex; gap: 10px; align-items: center;">
-                            <button type="reset" class="btn-order-outline" style="padding: 12px 18px;">Batal</button>
-                            <button type="submit" class="btn-wine" style="width: auto; padding: 13px 28px;">Simpan Perubahan</button>
-                        </div>
+                        <span class="form-helper-text">Tersimpan langsung pada akun Anda.</span>
+                        <button type="submit" class="btn-wine" style="width: auto; padding: 13px 28px; border-radius: 3px;">Simpan Perubahan</button>
                     </div>
                 </form>
             </div>

@@ -26,6 +26,19 @@ class CustomerAuthController extends Controller
 
     public function store(Request $request)
     {
+        $rawPhone = (string) $request->input('no_hp', '');
+        $digits = preg_replace('/\D/', '', $rawPhone);
+        if ($digits !== '') {
+            if (str_starts_with($digits, '62')) {
+                $normalizedPhone = '+'.$digits;
+            } elseif (str_starts_with($digits, '0')) {
+                $normalizedPhone = '+62'.substr($digits, 1);
+            } else {
+                $normalizedPhone = '+62'.$digits;
+            }
+            $request->merge(['no_hp' => $normalizedPhone]);
+        }
+
         $validated = $request->validate([
             'nama' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:pelanggan,email'],
@@ -45,12 +58,40 @@ class CustomerAuthController extends Controller
 
         Auth::guard('web')->login($pelanggan);
 
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'message' => 'Akun berhasil dibuat. Halo, '.$pelanggan->nama,
+                'csrf' => csrf_token(),
+                'user' => [
+                    'nama' => $pelanggan->nama,
+                    'email' => $pelanggan->email,
+                    'no_hp' => $pelanggan->no_hp ?? '',
+                    'alamat' => $pelanggan->alamat ?? '',
+                ],
+            ]);
+        }
+
         return redirect()->intended('/')->with('success', 'Akun berhasil dibuat.');
     }
 
     public function login(Request $request)
     {
         if (Auth::guard('web')->check()) {
+            if ($request->expectsJson()) {
+                $u = Auth::guard('web')->user();
+                return response()->json([
+                    'ok' => true,
+                    'csrf' => csrf_token(),
+                    'user' => [
+                        'nama' => $u->nama,
+                        'email' => $u->email,
+                        'no_hp' => $u->no_hp ?? '',
+                        'alamat' => $u->alamat ?? '',
+                    ],
+                ]);
+            }
+
             return redirect()->intended('/');
         }
 
@@ -62,8 +103,30 @@ class CustomerAuthController extends Controller
 
             if (Auth::guard('web')->attempt($credentials, $request->boolean('remember'))) {
                 $request->session()->regenerate();
+                $u = Auth::guard('web')->user();
+
+                if ($request->expectsJson()) {
+                    return response()->json([
+                        'ok' => true,
+                        'message' => 'Selamat datang kembali, '.$u->nama,
+                        'csrf' => csrf_token(),
+                        'user' => [
+                            'nama' => $u->nama,
+                            'email' => $u->email,
+                            'no_hp' => $u->no_hp ?? '',
+                            'alamat' => $u->alamat ?? '',
+                        ],
+                    ]);
+                }
 
                 return redirect()->intended('/');
+            }
+
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'ok' => false,
+                    'message' => 'Email atau kata sandi tidak sesuai.',
+                ], 422);
             }
 
             return back()->withErrors(['email' => 'Kredensial tidak valid.'])->onlyInput('email');
@@ -83,6 +146,19 @@ class CustomerAuthController extends Controller
 
     public function resetPassword(Request $request)
     {
+        $rawPhone = (string) $request->input('no_hp', '');
+        $digits = preg_replace('/\D/', '', $rawPhone);
+        if ($digits !== '') {
+            if (str_starts_with($digits, '62')) {
+                $normalizedPhone = '+'.$digits;
+            } elseif (str_starts_with($digits, '0')) {
+                $normalizedPhone = '+62'.substr($digits, 1);
+            } else {
+                $normalizedPhone = '+62'.$digits;
+            }
+            $request->merge(['no_hp' => $normalizedPhone]);
+        }
+
         $validated = $request->validate([
             'email' => ['required', 'email', 'max:255'],
             'no_hp' => ['required', 'string', 'max:20', 'regex:/^\+62\d{8,15}$/'],
